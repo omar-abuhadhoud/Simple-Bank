@@ -1,38 +1,50 @@
-# Bank Management System 🏦
+# Simple Bank
 
-A comprehensive console-based banking application written in **C++**. This system simulates core banking operations including client account management, financial transactions, and a permission-based user authentication system.
+A console bank client manager written in C++ while learning file handling, structs
+and vectors. Users log in, and what each user can do in the menus depends on the
+permissions they were given. Clients and users are kept in two text files.
 
-## 💻 Project Overview
+## What it does
 
-This project demonstrates **Procedural Programming** mastery. Instead of relying on SQL databases, it implements a custom **File Handling** system to persist data locally. It is designed to showcase how to build complex logic flows, manage memory with vectors, and handle raw data serialization in C++.
+After logging in, the main menu has:
 
-## 🚀 Key Features
+1. Show client list (account number, PIN, name, phone, balance)
+2. Add new client
+3. Delete client
+4. Update client info
+5. Find client by account number
+6. Transactions: deposit, withdraw, and a list of all balances with the total
+7. Manage users: list, add, delete, update and find users
+8. Logout (back to the login screen)
 
-### 🔐 Security & Permissions
-* **Login System:** Authenticates users against a stored credential list.
-* **Permission Logic:** Implements a custom bit-masking logic to grant specific access rights (e.g., allowing a user to "Add Clients" but restricting them from "Deleting" them).
-* **Admin Control:** Capabilities to manage system users and assign their access levels.
+Each of options 1 to 7 has its own permission. When you add a user you either give
+full access or answer yes/no for each option. Choosing an option you don't have
+permission for shows "Permission not granted".
 
-### 💰 Financial Operations
-* **Transaction Handling:** Functions to securely process Deposits and Withdrawals.
-* **Balance Validation:** Logic to ensure sufficient funds before withdrawal and update records immediately to prevent data loss.
+Deletes, updates and transactions ask for confirmation before saving. A withdrawal
+can't be more than the client's current balance. The user named `Admin` can't be
+deleted.
 
-### 📂 Data persistence
-* **Custom Serialization:** Converts structured data (`structs`) into string records using a custom delimiter format for storage in text files.
-* **Vector Management:** efficiently loads file data into memory (`vectors`) for fast processing during runtime.
+## Data files
 
-## ⚙️ Code Structure
+Both files are read from and written to the working directory. Each line is one
+record, with fields separated by `#//#`:
 
-The application follows a **Modular Procedural** design pattern, separating logic into distinct functional groups:
+- `Clients.txt`: `AccountNumber#//#PinCode#//#Name#//#Phone#//#Balance`
+- `Users.txt`: `Username#//#Password#//#Permissions`
 
-* **File I/O Functions:** Specialized functions to handle reading from and writing to text files (Load/Save).
-* **Helper Functions:** Utilities for string splitting and data conversion (Record-to-Line / Line-to-Record).
-* **Screen Functions:** A comprehensive set of UI functions handling menu navigation, user input, and display formatting.
-* **Logical Functions:** Core business rules for searching clients, calculating balances, and validating permissions.
+Permissions is `-1` for full access, otherwise the menu numbers the user can use
+written as one number (for example `126` means options 1, 2 and 6). Passwords and
+PINs are stored as plain text.
 
-## 🛠 Tech Stack
+The repo does not include these files. To log in the first time, create `Users.txt`
+with a line such as:
 
-* **Language:** C++
-* **Paradigm:** Procedural Programming / Structured Design
-* **Storage:** Text File Database
-* **Concepts:** Vectors, Structs, File Streams (`fstream`)
+```
+Admin#//#1234#//#-1
+```
+
+## Running it
+
+The project was made in Visual Studio 2022. Open `Bank.sln`, build and run. It uses
+Windows console commands (`cls`, `pause`), so it is meant to be run on Windows.
